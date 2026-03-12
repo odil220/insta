@@ -1,0 +1,138 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-primary);
+  font-weight: var(--font-medium);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border: none;
+  outline: none;
+  white-space: nowrap;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Variants */
+.primary {
+  background: var(--color-gold);
+  color: var(--color-primary);
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--color-gold-light);
+}
+
+.primary:active:not(:disabled) {
+  background: var(--color-gold-dark);
+}
+
+.secondary {
+  background: var(--color-primary-light);
+  color: var(--color-cream);
+  border: 1px solid var(--color-gray-600);
+}
+
+.secondary:hover:not(:disabled) {
+  border-color: var(--color-gold);
+  box-shadow: var(--shadow-gold);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--color-gold);
+  border: 1px solid var(--color-gold);
+}
+
+.ghost:hover:not(:disabled) {
+  background: rgba(201, 169, 98, 0.1);
+}
+
+.danger {
+  background: var(--color-error);
+  color: var(--color-white);
+}
+
+.danger:hover:not(:disabled) {
+  background: #c82333;
+}
+
+/* Sizes */
+.small {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+  min-height: 32px;
+}
+
+.medium {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-base);
+}
+
+.large {
+  padding: var(--space-3) var(--space-6);
+  font-size: var(--text-lg);
+  min-height: 52px;
+}
+
+/* Full width */
+.fullWidth {
+  width: 100%;
+}
+
+/* Loading */
+.loading {
+  position: relative;
+  color: transparent;
+}
+
+.spinner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+.primary .spinner {
+  border-top-color: var(--color-primary);
+}
+
+.secondary .spinner,
+.ghost .spinner {
+  border-top-color: var(--color-gold);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Icon button */
+.icon {
+  padding: var(--space-2);
+  border-radius: var(--radius-full);
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.icon.small {
+  min-width: 32px;
+  min-height: 32px;
+  padding: var(--space-1);
+}
+
+.icon.large {
+  min-width: 52px;
+  min-height: 52px;
+}

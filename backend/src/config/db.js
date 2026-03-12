@@ -1,0 +1,24 @@
+const mongoose = require('mongoose');
+
+const connectDB = async () => {
+  try {
+    const conn = await mongoose.connect(process.env.MONGODB_URI, {
+      maxPoolSize: 10,
+      serverSelectionTimeoutMS: 5000,
+      socketTimeoutMS: 45000,
+    });
+    
+    console.log(`MongoDB Connected: ${conn.connection.host}`);
+    return conn;
+  } catch (error) {
+    console.error(`MongoDB Connection Error: ${error.message}`);
+    // In development, continue without database for testing
+    if (process.env.NODE_ENV === 'development') {
+      console.log('Running in development mode without database');
+      return null;
+    }
+    throw error;
+  }
+};
+
+module.exports = { connectDB };
